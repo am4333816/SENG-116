@@ -9,19 +9,25 @@ public class ParkingSpot
     {
         if (number < 1)
         {
-            throw new ArgumentOutOfRangeException(nameof(number), "The spot number must be at least 1.");
+            throw new ArgumentOutOfRangeException(nameof(number), "Spot number must be at least 1.");
         }
 
         Number = number;
+        Occupant = null;
     }
 
     public bool IsFree()
     {
-        return Occupant == null;
+        return Occupant is null;
     }
 
     public bool TryPark(Vehicle vehicle)
     {
+        if (vehicle is null)
+        {
+            throw new ArgumentNullException(nameof(vehicle));
+        }
+
         if (!IsFree())
         {
             return false;
@@ -40,11 +46,11 @@ public class ParkingSpot
 
     public string Describe()
     {
-        if (Occupant == null)
+        if (IsFree())
         {
             return $"#{Number} empty";
         }
 
-        return $"#{Number} {Occupant.Plate}";
+        return $"#{Number} {Occupant!.Plate}";
     }
 }

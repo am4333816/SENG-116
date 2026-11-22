@@ -15,10 +15,13 @@ public class Ticket
         Vehicle = vehicle;
         Spot = spot;
         EntryMinute = entryMinute;
+        IsOpen = true;
+        Fee = 0m;
     }
 
     internal void Close(decimal fee)
     {
-        throw new NotImplementedException();
+        IsOpen = false;
+        Fee = fee;
     }
 }

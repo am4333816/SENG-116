@@ -11,7 +11,7 @@ public static class Tariff
     {
         if (minutes < 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(minutes), "The stay must not be negative.");
+            throw new ArgumentOutOfRangeException(nameof(minutes), "Minutes cannot be negative.");
         }
 
         if (minutes <= FreeMinutes)
@@ -22,11 +22,6 @@ public static class Tariff
         int units = (minutes + UnitMinutes - 1) / UnitMinutes;
         decimal fee = units * UnitRate;
 
-        if (fee > MaxFee)
-        {
-            return MaxFee;
-        }
-
-        return fee;
+        return fee > MaxFee ? MaxFee : fee;
     }
 }

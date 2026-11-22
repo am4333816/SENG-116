@@ -9,12 +9,12 @@ public class Vehicle
     {
         if (string.IsNullOrWhiteSpace(plate))
         {
-            throw new ArgumentException("The plate must not be empty.");
+            throw new ArgumentException("Plate must not be empty or whitespace.", nameof(plate));
         }
 
         if (string.IsNullOrWhiteSpace(owner))
         {
-            throw new ArgumentException("The owner must not be empty.");
+            throw new ArgumentException("Owner must not be empty or whitespace.", nameof(owner));
         }
 
         Plate = NormalizePlate(plate);
@@ -23,6 +23,11 @@ public class Vehicle
 
     public static string NormalizePlate(string plate)
     {
+        if (plate is null)
+        {
+            return string.Empty;
+        }
+
         return plate.Trim().ToUpperInvariant().Replace(" ", "");
     }
 
