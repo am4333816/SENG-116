@@ -6,6 +6,6 @@ public sealed class StandardPricing : PricingPolicy
 
     protected override decimal BaseFee(int minutes)
     {
-        throw new NotImplementedException();
+        return Tariff.FeeFor(minutes);
     }
 }

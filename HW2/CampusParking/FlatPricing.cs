@@ -8,6 +8,6 @@ public sealed class FlatPricing : PricingPolicy
 
     protected override decimal BaseFee(int minutes)
     {
-        throw new NotImplementedException();
+        return FlatFee;
     }
 }

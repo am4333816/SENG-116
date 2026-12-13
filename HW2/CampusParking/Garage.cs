@@ -26,6 +26,11 @@ public class Garage
             throw new ArgumentOutOfRangeException(nameof(capacity), "Capacity must be at least 1.");
         }
 
+        if (pricing is null)
+        {
+            throw new ArgumentNullException(nameof(pricing));
+        }
+
         Pricing = pricing;
         Name = name.Trim();
         spots = new ParkingSpot[capacity];
@@ -134,11 +139,7 @@ public class Garage
             throw new InvalidOperationException("Ticket is already closed.");
         }
 
-        int stay = minute - ticket.EntryMinute;
-        decimal fee = Math.Round(
-            Tariff.FeeFor(stay) * ticket.Vehicle.FeeFactor,
-            2,
-            MidpointRounding.AwayFromZero);
+        decimal fee = Pricing.FeeFor(ticket.Vehicle, minute - ticket.EntryMinute);
 
         ticket.Spot.Leave();
         ticket.Close(fee);
