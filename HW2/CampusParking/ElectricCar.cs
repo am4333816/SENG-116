@@ -10,6 +10,11 @@ public sealed class ElectricCar : Car
     public ElectricCar(string plate, string owner, int batteryKWh)
         : base(plate, owner)
     {
-        throw new NotImplementedException();
+        if (batteryKWh < MinBatteryKWh || batteryKWh > MaxBatteryKWh)
+        {
+            throw new ArgumentOutOfRangeException(nameof(batteryKWh));
+        }
+
+        BatteryKWh = batteryKWh;
     }
 }
