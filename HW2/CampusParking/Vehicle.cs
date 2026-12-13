@@ -37,8 +37,15 @@ public class Vehicle
 
     public string Describe()
     {
-        return $"{Plate} - {Owner}";
+        string text = $"{Plate} - {Owner}";
+
+        if (KindTag is null)
+        {
+            return text;
+        }
+
+        return $"{text} / {KindTag}";
     }
 
-    public override string ToString() => throw new NotImplementedException();
+    public override string ToString() => Describe();
 }

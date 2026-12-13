@@ -127,8 +127,11 @@ public class Garage
             throw new InvalidOperationException("Ticket is already closed.");
         }
 
-        int duration = minute - ticket.EntryMinute;
-        decimal fee = Tariff.FeeFor(duration);
+        int stay = minute - ticket.EntryMinute;
+        decimal fee = Math.Round(
+            Tariff.FeeFor(stay) * ticket.Vehicle.FeeFactor,
+            2,
+            MidpointRounding.AwayFromZero);
 
         ticket.Spot.Leave();
         ticket.Close(fee);
@@ -141,7 +144,7 @@ public class Garage
         return $"{Name}: {FreeSpotCount()} of {Capacity} spots free";
     }
 
-    public override string ToString() => throw new NotImplementedException();
+    public override string ToString() => Describe();
 
     private ParkingSpot? FindFreeSpot()
     {
@@ -156,7 +159,7 @@ public class Garage
         return null;
     }
 
-      private bool Owns(ParkingSpot spot)
+    private bool Owns(ParkingSpot spot)
     {
         if (spot is null)
         {

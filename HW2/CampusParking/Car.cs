@@ -7,5 +7,5 @@ public class Car : Vehicle
     {
     }
 
-    protected override string? KindTag => throw new NotImplementedException();
+    protected override string? KindTag => "car";
 }

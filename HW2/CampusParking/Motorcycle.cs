@@ -7,7 +7,7 @@ public sealed class Motorcycle : Vehicle
     {
     }
 
-    protected override string? KindTag => throw new NotImplementedException();
+    protected override string? KindTag => "motorcycle";
 
-    public override decimal FeeFactor => throw new NotImplementedException();
+    public override decimal FeeFactor => 0.50m;
 }

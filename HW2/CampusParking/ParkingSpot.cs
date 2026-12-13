@@ -54,5 +54,5 @@ public class ParkingSpot
         return $"#{Number} {Occupant!.Plate}";
     }
 
-    public override string ToString() => throw new NotImplementedException();
+    public override string ToString() => Describe();
 }
