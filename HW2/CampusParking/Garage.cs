@@ -7,8 +7,14 @@ public class Garage
 
     public string Name { get; }
     public int Capacity => spots.Length;
+    public PricingPolicy Pricing { get; }
 
     public Garage(string name, int capacity)
+        : this(name, capacity, new StandardPricing())
+    {
+    }
+
+    public Garage(string name, int capacity, PricingPolicy pricing)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -20,6 +26,7 @@ public class Garage
             throw new ArgumentOutOfRangeException(nameof(capacity), "Capacity must be at least 1.");
         }
 
+        Pricing = pricing;
         Name = name.Trim();
         spots = new ParkingSpot[capacity];
 
