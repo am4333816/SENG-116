@@ -1,50 +1,63 @@
 ﻿using CampusParking;
 
-Console.WriteLine("=== Campus Parking - HW1 ===");
+Console.WriteLine("=== Campus Parking - HW2 ===");
 
-Garage garage = new Garage("North Gate", 3);
-Console.WriteLine(garage.Describe());
+// 1. Two garages with different pricing policies
+Garage northGate = new Garage("North Gate", 3, new StandardPricing());
+Garage library = new Garage("Library", 2, new FlatPricing());
+ShowGarage(northGate);
+ShowGarage(library);
 
-Vehicle ada = new Vehicle("06 abc 123", "Ada");
-Vehicle bora = new Vehicle("34 XY 99", "Bora");
-Vehicle cem = new Vehicle("06 KL 456", "Cem");
-Vehicle deniz = new Vehicle("35 DE 35", "Deniz");
-
-Ticket? adaTicket = ShowEntry(garage, ada, 0);
-Ticket? boraTicket = ShowEntry(garage, bora, 5);
-Ticket? cemTicket = ShowEntry(garage, cem, 12);
-Ticket? denizTicketFirst = ShowEntry(garage, deniz, 20);
-
-ShowSpots(garage);
-
-if (boraTicket is not null)
+// 2. Four vehicles of different kinds, handled through Vehicle references
+Vehicle[] vehicles =
 {
-    ShowExit(garage, boraTicket, 95);
+    new Car("06 abc 123", "Ada"),
+    new Motorcycle("34 XY 99", "Bora"),
+    new ElectricCar("06 EV 2024", "Cem", 60),
+    new Vehicle("35 DE 35", "Deniz")
+};
+
+Console.WriteLine("Vehicles:");
+foreach (Vehicle vehicle in vehicles)
+{
+    Console.WriteLine($"  {vehicle} (fee factor {vehicle.FeeFactor:0.00})");
 }
 
-Ticket? denizTicketSecond = ShowEntry(garage, deniz, 100);
+// 3. Entries
+Ticket? adaTicket = ShowEntry(northGate, vehicles[0], 0);
+Ticket? boraTicket = ShowEntry(northGate, vehicles[1], 5);
+Ticket? cemTicket = ShowEntry(northGate, vehicles[2], 12);
+Ticket? denizTicket = ShowEntry(library, vehicles[3], 20);
+ShowSpots(northGate);
 
-if (adaTicket is not null)
+// 4. Exits
+ShowExit(northGate, boraTicket!, 95);
+ShowExit(northGate, cemTicket!, 140);
+ShowExit(northGate, adaTicket!, 200);
+ShowExit(library, denizTicket!, 260);
+
+// 5. Both garages again
+ShowGarage(northGate);
+ShowGarage(library);
+
+static void ShowGarage(Garage garage)
 {
-    ShowExit(garage, adaTicket, 140);
+    Console.WriteLine($"{garage} ({garage.Pricing.Name} pricing)");
 }
-
-ShowSpots(garage);
-Console.WriteLine(garage.Describe());
 
 static Ticket? ShowEntry(Garage garage, Vehicle vehicle, int minute)
 {
     string time = $"[{minute,3}]";
-    string who = vehicle.Describe();
     Ticket? ticket = garage.Enter(vehicle, minute);
     if (ticket == null)
     {
-        Console.WriteLine($"{time} {who} cannot enter: no free spot");
+        Console.WriteLine($"{time} {vehicle} cannot enter {garage.Name}");
     }
     else
     {
-        string where = $"ticket {ticket.Number}, spot {ticket.Spot.Number}";
-        Console.WriteLine($"{time} {who} -> {where}");
+        string where = $"{garage.Name}, ticket {ticket.Number}";
+        where += $", spot {ticket.Spot.Number}";
+        Console.WriteLine($"{time} {vehicle} -> {where}");
     }
     return ticket;
 }
@@ -52,16 +65,16 @@ static Ticket? ShowEntry(Garage garage, Vehicle vehicle, int minute)
 static void ShowExit(Garage garage, Ticket ticket, int minute)
 {
     string time = $"[{minute,3}]";
-    string who = ticket.Vehicle.Describe();
     decimal fee = garage.Exit(ticket, minute);
     int stay = minute - ticket.EntryMinute;
-    Console.WriteLine($"{time} {who} leaves after {stay} min, fee {fee} TL");
+    string who = ticket.Vehicle.ToString();
+    Console.WriteLine($"{time} {who} leaves after {stay} min, fee {fee:0.##} TL");
 }
 
 static void ShowSpots(Garage garage)
 {
     for (int number = 1; number <= garage.Capacity; number++)
     {
-        Console.WriteLine("  " + garage.GetSpot(number).Describe());
+        Console.WriteLine("  " + garage.GetSpot(number));
     }
 }
