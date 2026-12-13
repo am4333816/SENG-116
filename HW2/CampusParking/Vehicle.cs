@@ -31,8 +31,14 @@ public class Vehicle
         return plate.Trim().ToUpperInvariant().Replace(" ", "");
     }
 
+    protected virtual string? KindTag => null;
+
+    public virtual decimal FeeFactor => 1m;
+
     public string Describe()
     {
         return $"{Plate} - {Owner}";
     }
+
+    public override string ToString() => throw new NotImplementedException();
 }

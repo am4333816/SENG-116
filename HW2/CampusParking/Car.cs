@@ -6,4 +6,6 @@ public class Car : Vehicle
         : base(plate, owner)
     {
     }
+
+    protected override string? KindTag => throw new NotImplementedException();
 }

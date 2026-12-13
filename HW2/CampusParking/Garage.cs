@@ -141,6 +141,8 @@ public class Garage
         return $"{Name}: {FreeSpotCount()} of {Capacity} spots free";
     }
 
+    public override string ToString() => throw new NotImplementedException();
+
     private ParkingSpot? FindFreeSpot()
     {
         for (int i = 0; i < spots.Length; i++)
@@ -154,7 +156,7 @@ public class Garage
         return null;
     }
 
-    private bool Owns(ParkingSpot spot)
+      private bool Owns(ParkingSpot spot)
     {
         if (spot is null)
         {

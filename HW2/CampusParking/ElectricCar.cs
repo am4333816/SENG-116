@@ -17,4 +17,8 @@ public sealed class ElectricCar : Car
 
         BatteryKWh = batteryKWh;
     }
+
+    protected override string? KindTag => throw new NotImplementedException();
+
+    public override decimal FeeFactor => throw new NotImplementedException();
 }
